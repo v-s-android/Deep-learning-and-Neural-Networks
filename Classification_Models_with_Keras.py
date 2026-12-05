@@ -155,6 +155,11 @@ scores = model_6l.evaluate(X_test, y_test, verbose = 0)
 print('Accuracy_3_layers: {}% \n Accuracy_6_layers: {}'.format(scores[1], scores_6l[1]))   # scores from above result
 
 """
+Accuracy_3_layers: 0.9807000160217285% 
+Accuracy_6_layers: 0.9810000061988831
+"""
+
+"""
 Practice Exercise 2
 Now, load the the earlier saved model, train it further for 10 more epochs and check the accuracy
 """
@@ -165,8 +170,12 @@ pretrained_model = keras.saving.load_model('classification_model.keras')
 print("Pre-trained model loaded successufully")
 
 # Further train the loaded model
-pretrained_model.fit(X_train, y_train, validation_data=(X_test, y_test), epochs=10, verbose=2)
+pretrained_model.fit(X_train, y_train, validation_data=(X_test, y_test), epochs=10, verbose=2) # update to 20 epochs
 
 # evaluate the model
 scores_20_epochs = pretrained_model.evaluate(X_test, y_test, verbose=0)
 print('Accuracy_10_epochs: {}% \n Accuracy_20_epochs: {}'.format(scores[1], scores_20_epochs[1]))  
+"""
+Accuracy_10_epochs: 0.9807000160217285% 
+ Accuracy_20_epochs: 0.9807999730110168
+"""
